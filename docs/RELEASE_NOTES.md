@@ -1,3 +1,19 @@
+# v0.4.3
+
+## Changes
+
+- Add support for Codex CLI `0.173.0`, `0.174.0`, `0.175.0`, `0.176.0`, `0.176.1`, `0.177.0`, `0.177.1`, and `0.177.3`.
+- Extend the native stdio mock scenarios to all 19 supported stable versions.
+
+## Installation
+
+```sh
+curl -fsSLo install.sh https://github.com/jinzer0/codex-reset/releases/download/v0.4.3/install.sh
+sh install.sh
+```
+
+Available for macOS Apple Silicon, macOS Intel and Linux x86_64.
+
 # v0.4.1
 
 - Add support for Codex CLI `0.167.1`, `0.167.2`, `0.168.0`, `0.169.0`, `0.169.1`, `0.170.0`, `0.171.0`, and `0.172.0`.

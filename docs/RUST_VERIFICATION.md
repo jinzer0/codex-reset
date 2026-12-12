@@ -70,6 +70,18 @@ The working tree now preserves detailed, bounded RPC diagnostics and before/afte
 - Long stderr cannot displace the primary error. Credential-pattern redaction includes camelCase token keys; raw RPC parameters and error data are not logged.
 - Regression scenarios use local fake stdio servers or native fixtures.
 
+## Codex 0.177.3 compatibility
+
+On 2026-12-13 KST, the latest stable release was [Codex CLI 0.177.3](https://github.com/openai/codex/releases/tag/rust-v0.177.3).
+
+The exact supported versions are `0.165.0`, `0.166.0`, `0.167.0`, `0.167.1`, `0.167.2`, `0.168.0`, `0.169.0`, `0.169.1`, `0.170.0`, `0.171.0`, `0.172.0`, `0.173.0`, `0.174.0`, `0.175.0`, `0.176.0`, `0.176.1`, `0.177.0`, `0.177.1`, and `0.177.3`. The runtime allowlist and native fixture matrix must match. Unlisted versions and prereleases are rejected before app-server startup.
+
+The official tagged protocol schemas and Rust declarations for the eight added releases preserve the existing initialization, account reads, and reset-credit consume contract. The additions are optional rate-limit query fields, spend units, and account plan values. The [experimental account routing fields](https://github.com/openai/codex/blob/58a34cdec07973026e933ce8ee6d436df11d22b9/codex-rs/app-server-protocol/src/protocol/v2/account.rs#L639-L650) still require `experimentalApi: true`.
+
+The official macOS arm64 `0.177.3` archive matched its published SHA-256 digest. Its binary exported 495 experimental app-server JSON schema files with temporary `HOME` and `CODEX_HOME`, using only `--version` and `app-server generate-json-schema --experimental`. No account request or reset request was sent.
+
+The public CLI suite runs 12 native stdio scenarios for each of the 19 supported versions, plus an unsupported-version rejection test. Coverage includes read-only checks, reservation previews, authorization gates, a single synthetic consume, account mismatches, delayed reflection, and failed or lost-response recovery. Both the Tests and Release workflows run these fixtures through `cargo test --locked --all-targets` on Ubuntu x86_64, macOS Apple Silicon, and macOS Intel.
+
 ## Codex 0.172.0 compatibility
 
 On 2026-11-25 KST, the official latest stable release was [Codex CLI 0.172.0](https://github.com/openai/codex/releases/tag/rust-v0.172.0).

@@ -16,7 +16,8 @@ use std::{
 
 const VERIFIED_VERSIONS: &[&str] = &[
     "0.165.0", "0.166.0", "0.167.0", "0.167.1", "0.167.2", "0.168.0", "0.169.0", "0.169.1",
-    "0.170.0", "0.171.0", "0.172.0",
+    "0.170.0", "0.171.0", "0.172.0", "0.173.0", "0.174.0", "0.175.0", "0.176.0", "0.176.1",
+    "0.177.0", "0.177.1", "0.177.3",
 ];
 
 fn for_each_verified_version(test: impl Fn(&str, Fixture)) {
@@ -223,8 +224,11 @@ fn public_check_rejects_unapproved_versions_before_starting_app_server() {
         "0.165.1",
         "0.167.0-alpha.1",
         "0.172.1",
-        "0.173.0",
+        "0.177.2",
+        "0.177.4",
+        "0.178.0",
         "0.174.0-alpha.5",
+        "0.177.3-alpha.1",
     ] {
         let fixture = Fixture::with_version(version);
         let output = fixture.output(&["check"]);
