@@ -70,6 +70,18 @@ The working tree now preserves detailed, bounded RPC diagnostics and before/afte
 - Long stderr cannot displace the primary error. Credential-pattern redaction includes camelCase token keys; raw RPC parameters and error data are not logged.
 - Regression scenarios use local fake stdio servers or native fixtures.
 
+## Codex 0.179.0 compatibility
+
+On 2026-12-19 KST, the latest stable release was [Codex CLI 0.179.0](https://github.com/openai/codex/releases/tag/rust-v0.179.0).
+
+The exact supported versions are `0.165.0`, `0.166.0`, `0.167.0`, `0.167.1`, `0.167.2`, `0.168.0`, `0.169.0`, `0.169.1`, `0.170.0`, `0.171.0`, `0.172.0`, `0.173.0`, `0.174.0`, `0.175.0`, `0.176.0`, `0.176.1`, `0.177.0`, `0.177.1`, `0.177.3`, `0.177.4`, `0.178.0`, and `0.179.0`. The runtime allowlist and native fixture matrix must match. Unlisted versions and prereleases are rejected before app-server startup.
+
+The official tagged protocol schemas and Rust declarations across `0.177.4`, `0.178.0`, and `0.179.0` preserve the existing initialization, account reads, rate-limit reads, and reset-credit consume contract. Account protocol additions between `rust-v0.177.3` and `rust-v0.179.0` are limited to `accountSession/*` workspace-switching endpoints unused by `codex-reset`.
+
+The installed official Linux x86_64 `0.179.0` binary exported 499 experimental app-server JSON schema files with temporary `HOME` and `CODEX_HOME`, using only `--version` and `app-server generate-json-schema --experimental`. No account request or reset request was sent.
+
+The public CLI suite runs 12 native stdio scenarios for each of the 22 supported versions, plus an unsupported-version rejection test. Coverage includes read-only checks, reservation previews, authorization gates, a single synthetic consume, account mismatches, delayed reflection, and failed or lost-response recovery. Both the Tests and Release workflows run these fixtures through `cargo test --locked --all-targets` on Ubuntu x86_64, macOS Apple Silicon, and macOS Intel.
+
 ## Codex 0.177.3 compatibility
 
 On 2026-12-13 KST, the latest stable release was [Codex CLI 0.177.3](https://github.com/openai/codex/releases/tag/rust-v0.177.3).
