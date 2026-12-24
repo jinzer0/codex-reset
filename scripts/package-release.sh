@@ -3,7 +3,7 @@
 set -eu
 [ "$#" -ge 1 ] && [ "$#" -le 3 ] || { printf 'Usage: %s TARGET [BINARY_PATH] [OUTPUT_DIR]\n' "$0" >&2; exit 2; }
 target=$1
-case "$target" in aarch64-apple-darwin|x86_64-apple-darwin|x86_64-unknown-linux-musl) ;; *) printf 'Unsupported target: %s\n' "$target" >&2; exit 2 ;; esac
+case "$target" in aarch64-apple-darwin|x86_64-apple-darwin|x86_64-unknown-linux-musl|aarch64-unknown-linux-musl) ;; *) printf 'Unsupported target: %s\n' "$target" >&2; exit 2 ;; esac
 binary=${2:-target/$target/release/codex-reset}
 output=${3:-dist/release}
 [ -f "$binary" ] && [ ! -L "$binary" ] && [ -x "$binary" ] || { printf 'Expected an executable regular binary: %s\n' "$binary" >&2; exit 2; }

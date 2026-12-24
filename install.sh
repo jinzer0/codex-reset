@@ -9,14 +9,14 @@ Usage: sh install.sh [--repo OWNER/REPO] [--version vVERSION] [--bin-dir DIRECTO
 Installs codex-reset from GitHub Releases without Rust, Python or sudo.
 --repo      GitHub repository (default: jinzer0/codex-reset).
             Alternatively set CODEX_RESET_REPO.
---version   Release tag (default: v0.4.5).
+--version   Release tag (default: v0.4.6).
 --bin-dir   Destination directory (default: $HOME/.local/bin).
 EOF
 }
 fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 need_value() { [ "$#" -ge 2 ] && [ -n "$2" ] || fail "$1 requires a value"; }
 repo=${CODEX_RESET_REPO:-jinzer0/codex-reset}
-version=v0.4.5
+version=v0.4.6
 bin_dir=${HOME:?HOME is required}/.local/bin
 while [ "$#" -gt 0 ]; do
     case "$1" in
@@ -48,7 +48,8 @@ case "$system/$arch" in
     Darwin/arm64|Darwin/aarch64) target=aarch64-apple-darwin ;;
     Darwin/x86_64) target=x86_64-apple-darwin ;;
     Linux/x86_64|Linux/amd64) target=x86_64-unknown-linux-musl ;;
-    *) fail "unsupported platform: $system/$arch (available: macOS arm64/x86_64, Linux x86_64)" ;;
+    Linux/aarch64|Linux/arm64) target=aarch64-unknown-linux-musl ;;
+    *) fail "unsupported platform: $system/$arch (available: macOS arm64/x86_64, Linux x86_64/aarch64)" ;;
 esac
 for command in curl tar awk mktemp chmod mv mkdir cut cat rm; do
     command -v "$command" >/dev/null 2>&1 || fail "$command is required"

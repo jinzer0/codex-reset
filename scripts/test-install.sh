@@ -63,6 +63,7 @@ archive_fixture() {
     printf '%s  codex-reset-x86_64-unknown-linux-musl.tar.gz\n' "$digest" > "$TEST_FIXTURE/SHA256SUMS"
 }
 package x86_64-unknown-linux-musl
+package aarch64-unknown-linux-musl
 package aarch64-apple-darwin
 package x86_64-apple-darwin
 run_installer --version v0.4.0-alpha.1 --bin-dir "$work_dir/path with spaces" > "$work_dir/stdout"
@@ -76,8 +77,13 @@ pass 'explicit alpha, notices and license, spaces, atomic staging, no execution'
 grep -q '/download/v0.4.0-alpha.1/' "$TEST_REQUEST_LOG"
 env HOME="$work_dir/home" PATH="$work_dir/tools:$PATH" CODEX_RESET_REPO= sh "$root/install.sh" > "$work_dir/stdout"
 [ -x "$work_dir/home/.local/bin/codex-reset" ]
-grep -q 'https://github.com/jinzer0/codex-reset/releases/download/v0.4.5/' "$TEST_REQUEST_LOG"
+grep -q 'https://github.com/jinzer0/codex-reset/releases/download/v0.4.6/' "$TEST_REQUEST_LOG"
 pass 'default repository, pinned stable release and user directory'
+TEST_SYSTEM=Linux TEST_ARCH=aarch64 run_installer --bin-dir "$work_dir/linux-arm64" > "$work_dir/stdout"
+grep -q 'codex-reset-aarch64-unknown-linux-musl.tar.gz' "$TEST_REQUEST_LOG"
+TEST_SYSTEM=Linux TEST_ARCH=arm64 run_installer --bin-dir "$work_dir/linux-arm64-alias" > "$work_dir/stdout"
+grep -q 'codex-reset-aarch64-unknown-linux-musl.tar.gz' "$TEST_REQUEST_LOG"
+pass 'Linux aarch64 and arm64 target selection'
 TEST_SYSTEM=Darwin TEST_ARCH=arm64 run_installer --bin-dir "$work_dir/mac-arm" > "$work_dir/stdout"
 grep -q 'codex-reset-aarch64-apple-darwin.tar.gz' "$TEST_REQUEST_LOG"
 TEST_SYSTEM=Darwin TEST_ARCH=x86_64 run_installer --bin-dir "$work_dir/mac-intel" > "$work_dir/stdout"
@@ -101,7 +107,7 @@ expect_failure 'symlink notices destination rejected before binary install' --bi
 [ ! -e "$work_dir/notice-link/codex-reset" ]
 ln -s "$work_dir/symlink-destination" "$work_dir/directory-link"
 expect_failure 'symlink directory rejected' --bin-dir "$work_dir/directory-link"
-TEST_SYSTEM=Linux TEST_ARCH=aarch64 expect_failure 'unsupported platform rejected' --bin-dir "$work_dir/unsupported"
+TEST_SYSTEM=Linux TEST_ARCH=riscv64 expect_failure 'unsupported platform rejected' --bin-dir "$work_dir/unsupported"
 unset TEST_SYSTEM TEST_ARCH
 expect_failure 'relative destination rejected' --bin-dir relative
 expect_failure 'invalid repository rejected' --repo '../escape'

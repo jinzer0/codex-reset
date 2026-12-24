@@ -4,7 +4,7 @@
 
 A command-line tool that schedules **Codex usage resets** at a specified time.
 
-- **Platforms** — macOS (Apple Silicon and Intel), Ubuntu/Linux x86_64
+- **Platforms** — macOS (Apple Silicon and Intel), Ubuntu/Linux (x86_64 and aarch64)
 - **Codex CLI** — 23 verified stable releases from `0.165.0` through `0.180.0`. [Exact versions and mock coverage](docs/RUST_VERIFICATION.md#codex-01800-compatibility)
 - **Account** — A ChatGPT account signed in to Codex CLI with an available reset credit
 
@@ -14,7 +14,7 @@ A command-line tool that schedules **Codex usage resets** at a specified time.
 ## Installation
 
 ```sh
-curl -fsSLo install.sh https://github.com/jinzer0/codex-reset/releases/download/v0.4.5/install.sh
+curl -fsSLo install.sh https://github.com/jinzer0/codex-reset/releases/download/v0.4.6/install.sh
 sh install.sh
 ```
 
