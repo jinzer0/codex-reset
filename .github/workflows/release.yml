@@ -18,6 +18,8 @@ jobs:
         include:
           - os: ubuntu-24.04
             target: x86_64-unknown-linux-musl
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-musl
           - os: macos-15
             target: aarch64-apple-darwin
           - os: macos-15-intel
@@ -52,6 +54,8 @@ jobs:
         env:
           CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER: musl-gcc
           CC_x86_64_unknown_linux_musl: musl-gcc
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: musl-gcc
+          CC_aarch64_unknown_linux_musl: musl-gcc
         run: cargo build --locked --release --target '${{ matrix.target }}'
       - name: Smoke-test standalone executable
         run: |
@@ -88,7 +92,7 @@ jobs:
         run: |
           set -euo pipefail
           cd dist/release
-          test "$(find . -maxdepth 1 -name '*.tar.gz' | wc -l)" -eq 3
+          test "$(find . -maxdepth 1 -name '*.tar.gz' | wc -l)" -eq 4
           cat ./*.sha256 | LC_ALL=C sort -k2 > SHA256SUMS
           sha256sum --check SHA256SUMS
           cp ../../install.sh install.sh

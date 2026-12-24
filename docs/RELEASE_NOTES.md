@@ -1,3 +1,18 @@
+# v0.4.6
+
+## Changes
+
+- Add Linux `aarch64` (`aarch64-unknown-linux-musl`) support across CI tests, standalone release packaging, and `install.sh`.
+
+## Installation
+
+```sh
+curl -fsSLo install.sh https://github.com/jinzer0/codex-reset/releases/download/v0.4.6/install.sh
+sh install.sh
+```
+
+Available for macOS Apple Silicon, macOS Intel, Linux x86_64 and Linux aarch64.
+
 # v0.4.5
 
 ## Changes
